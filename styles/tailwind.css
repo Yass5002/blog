@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Shiki Dual-Theme Code Highlighting (Light & Dark) */
+.shiki-container pre.shiki {
+  margin: 0;
+  padding: 1rem 0;
+  overflow-x: auto;
+  background-color: var(--shiki-light-bg) !important;
+  color: var(--shiki-light);
+}
+
+.shiki-container pre.shiki span {
+  color: var(--shiki-light);
+}
+
+.shiki-container pre.shiki code {
+  display: flex;
+  flex-direction: column;
+  min-width: 100%;
+  width: fit-content;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.shiki-container pre.shiki .line {
+  display: block;
+  padding: 0 1rem;
+  min-height: 1.5em;
+}
+
+.shiki-container pre.shiki .line.highlighted-line {
+  background-color: rgba(59, 130, 246, 0.12);
+  border-left: 3px solid #3b82f6;
+  padding-left: calc(1rem - 3px);
+}
+
+.dark .shiki-container pre.shiki {
+  background-color: var(--shiki-dark-bg) !important;
+  color: var(--shiki-dark);
+}
+
+.dark .shiki-container pre.shiki span {
+  color: var(--shiki-dark) !important;
+}
+
+.dark .shiki-container pre.shiki .line.highlighted-line {
+  background-color: rgba(96, 165, 250, 0.15);
+  border-left-color: #60a5fa;
+}
+
+/*Custom Styles Here*/
+
+/* Mermaid Diagrams - Clean, proportional, minimal */
+pre.mermaid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.dark pre.mermaid {
+  background-color: #0d1117;
+  border-color: #21262d;
+}
+
+/* Maintain container height and subtle pulse while mermaid processes */
+pre.mermaid:not([data-processed="true"]) {
+  min-height: 140px;
+  position: relative;
+  color: transparent;
+  user-select: none;
+}
+
+pre.mermaid:not([data-processed="true"])::after {
+  content: "Loading diagram...";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.8125rem;
+  color: #94a3b8;
+  letter-spacing: 0.025em;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.dark pre.mermaid:not([data-processed="true"])::after {
+  color: #64748b;
+}
+
+/* Ensure rendered diagram preserves natural size and centers properly */
+pre.mermaid svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Remove default filter/drop-shadows on nodes for a crisp, flat look */
+pre.mermaid .node rect,
+pre.mermaid .node circle,
+pre.mermaid .node ellipse,
+pre.mermaid .node polygon,
+pre.mermaid .node path {
+  filter: none !important;
+}
+
+.dark pre.mermaid [data-look="neo"].node rect,
+.dark pre.mermaid [data-look="neo"].node circle,
+.dark pre.mermaid [data-look="neo"].node ellipse,
+.dark pre.mermaid [data-look="neo"].node polygon,
+.dark pre.mermaid [data-look="neo"].node path {
+  stroke: #30363d !important;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* Portfolio Brand Logo */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 600;
+  font-size: 21px;
+  letter-spacing: -0.5px;
+  color: #111827;
+  line-height: 1;
+}
+
+.dark .logo-text {
+  color: #ffffff;
+}
+
+
+
+
+
+/* Typography adds literal backticks around inline code; the chip styling already marks it. */
+.prose {
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.prose :where(h2):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  font-size: 1.4em;
+  letter-spacing: -0.025em;
+  line-height: 1.333;
+}
+
+.prose :where(h3):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  font-size: 1.1875em;
+  letter-spacing: -0.015em;
+  line-height: 1.45;
+}
+
+@media (min-width: 640px) {
+  .prose :where(h2):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    font-size: 1.5em;
+  }
+
+  .prose :where(h3):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    font-size: 1.25em;
+  }
+}
+
+.prose code::before,
+.prose code::after {
+  content: none;
+}
+
+:root {
+  --ease-out-ui: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.toc-indicator {
+  transition:
+    transform 200ms var(--ease-out-ui),
+    opacity 150ms ease;
+  will-change: transform, opacity;
+}
+
+.toc-link {
+  transition: color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toc-link:not([aria-current="location"]):hover {
+    color: #171717;
+  }
+
+  .dark .toc-link:not([aria-current="location"]):hover {
+    color: #f5f5f5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toc-indicator {
+    transition: opacity 150ms ease;
+  }
+}
